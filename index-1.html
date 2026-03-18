@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshMart – Your Daily Grocery Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b3c;
+    --green-light: #2d9657;
+    --green-pale: #e8f5ee;
+    --orange: #f06c00;
+    --orange-light: #ff8c2a;
+    --cream: #fdf8f0;
+    --dark: #1a1a1a;
+    --gray: #6b7280;
+    --border: #e5e7eb;
+    --whatsapp: #25d366;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: #ffd166; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none; font-size: .9rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: #ffd166; }
+  .nav-cart {
+    background: var(--orange);
+    color: #fff; border: none; cursor: pointer;
+    padding: 8px 18px; border-radius: 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cart:hover { background: var(--orange-light); transform: scale(1.04); }
+  .cart-count {
+    background: #fff; color: var(--orange);
+    border-radius: 50%; width: 20px; height: 20px;
+    font-size: .75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all .3s; }
+
+  /* ── HERO ── */
+  #home {
+    position: relative;
+    background: linear-gradient(135deg, var(--green) 0%, #0f4a28 60%, #0a3a1f 100%);
+    min-height: 88vh;
+    display: flex; align-items: center;
+    padding: 60px 5%;
+    overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 600px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,209,102,.15); border: 1px solid rgba(255,209,102,.4);
+    color: #ffd166; border-radius: 24px;
+    padding: 5px 14px; font-size: .8rem; font-weight: 600;
+    letter-spacing: .5px; margin-bottom: 20px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900;
+    color: #fff; line-height: 1.1;
+    margin-bottom: 18px;
+    animation: fadeUp .6s .1s ease both;
+  }
+  .hero-title em { color: #ffd166; font-style: normal; }
+  .hero-sub {
+    color: rgba(255,255,255,.7); font-size: 1.1rem; line-height: 1.6;
+    margin-bottom: 36px;
+    animation: fadeUp .6s .2s ease both;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .6s .3s ease both; }
+  .btn-primary {
+    background: var(--orange);
+    color: #fff; border: none; cursor: pointer;
+    padding: 14px 28px; border-radius: 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(240,108,0,.35);
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(240,108,0,.45); }
+  .btn-outline {
+    background: transparent; border: 2px solid rgba(255,255,255,.4);
+    color: #fff; cursor: pointer;
+    padding: 14px 28px; border-radius: 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+  .hero-floats {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    animation: fadeUp .6s .25s ease both;
+  }
+  .float-card {
+    background: rgba(255,255,255,.07); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px; padding: 20px 16px;
+    text-align: center; min-width: 110px;
+  }
+  .float-card .emoji { font-size: 2.4rem; }
+  .float-card p { color: rgba(255,255,255,.8); font-size: .78rem; margin-top: 6px; }
+  .float-card strong { color: #fff; font-size: .85rem; display: block; }
+
+  /* ── FEATURES ── */
+  .features {
+    background: #fff;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 22px 28px;
+    border-right: 1px solid var(--border);
+  }
+  .feature-item:last-child { border-right: none; }
+  .feature-icon { font-size: 1.8rem; }
+  .feature-text strong { font-size: .9rem; color: var(--dark); display: block; }
+  .feature-text span { font-size: .8rem; color: var(--gray); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 70px 5%; }
+  .section-label {
+    font-size: .78rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--green-light);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700;
+    line-height: 1.15; color: var(--dark); margin-bottom: 10px;
+  }
+  .section-sub { color: var(--gray); font-size: 1rem; max-width: 480px; }
+
+  /* ── CATEGORIES ── */
+  #categories { background: var(--cream); }
+  .cat-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; gap: 16px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .cat-card {
+    background: #fff; border-radius: 18px;
+    padding: 24px 16px; text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all .25s;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .cat-card:hover, .cat-card.active {
+    border-color: var(--green-light);
+    background: var(--green-pale);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(26,107,60,.12);
+  }
+  .cat-emoji { font-size: 2.2rem; margin-bottom: 10px; }
+  .cat-name { font-size: .82rem; font-weight: 600; color: var(--dark); }
+  .cat-count { font-size: .72rem; color: var(--gray); margin-top: 2px; }
+
+  /* ── PRODUCTS ── */
+  #products { background: #fff; }
+  .prod-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 12px; }
+  .search-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 24px; padding: 8px 16px;
+    min-width: 240px;
+  }
+  .search-bar input {
+    border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    color: var(--dark); outline: none; width: 100%;
+  }
+  .filter-tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+  .filter-tab {
+    padding: 7px 16px; border-radius: 24px;
+    border: 1.5px solid var(--border);
+    background: #fff; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem; font-weight: 500; color: var(--gray);
+    transition: all .2s;
+  }
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--green); border-color: var(--green);
+    color: #fff;
+  }
+
+  .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .prod-card {
+    background: #fff; border-radius: 20px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+  }
+  .prod-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.1); }
+  .prod-img {
+    background: var(--cream);
+    height: 160px; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 4.5rem;
+    position: relative;
+  }
+  .prod-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--orange); color: #fff;
+    font-size: .68rem; font-weight: 700; letter-spacing: .5px;
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .prod-badge.new { background: var(--green-light); }
+  .prod-body { padding: 14px 16px 16px; }
+  .prod-cat { font-size: .72rem; color: var(--green-light); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+  .prod-name { font-size: .95rem; font-weight: 600; margin: 4px 0; color: var(--dark); }
+  .prod-weight { font-size: .78rem; color: var(--gray); }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .prod-price { font-size: 1.1rem; font-weight: 700; color: var(--green); }
+  .prod-price small { font-size: .75rem; font-weight: 400; color: var(--gray); text-decoration: line-through; margin-left: 4px; }
+  .add-btn {
+    background: var(--green); color: #fff;
+    border: none; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 10px;
+    font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .15s;
+  }
+  .add-btn:hover { background: var(--green-light); transform: scale(1.1); }
+  .add-btn.added { background: var(--orange); }
+
+  /* ── BANNER ── */
+  .promo-banner {
+    margin: 0 5% 70px;
+    background: linear-gradient(120deg, var(--orange) 0%, #d94f00 100%);
+    border-radius: 24px; padding: 48px 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 32px; overflow: hidden; position: relative;
+  }
+  .promo-banner::after {
+    content: '🛒';
+    position: absolute; right: 180px; font-size: 7rem;
+    opacity: .08; top: 50%; transform: translateY(-50%);
+  }
+  .promo-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 8px;
+  }
+  .promo-text p { color: rgba(255,255,255,.8); font-size: .95rem; }
+  .promo-code {
+    background: rgba(255,255,255,.15); border: 2px dashed rgba(255,255,255,.4);
+    border-radius: 12px; padding: 14px 24px; text-align: center; flex-shrink: 0;
+  }
+  .promo-code span { display: block; color: rgba(255,255,255,.7); font-size: .75rem; margin-bottom: 4px; }
+  .promo-code strong { color: #fff; font-size: 1.6rem; letter-spacing: 3px; font-weight: 700; }
+
+  /* ── CART SIDEBAR ── */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.4); z-index: 200;
+  }
+  .overlay.open { display: block; }
+  .cart-sidebar {
+    position: fixed; right: 0; top: 0; bottom: 0;
+    width: 360px; background: #fff;
+    z-index: 201; display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform .3s ease;
+    box-shadow: -4px 0 32px rgba(0,0,0,.12);
+  }
+  .cart-sidebar.open { transform: translateX(0); }
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+  }
+  .cart-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  .close-btn {
+    background: var(--border); border: none; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 50%;
+    font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .close-btn:hover { background: #d1d5db; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-empty {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100%;
+    color: var(--gray); gap: 12px; text-align: center;
+  }
+  .cart-empty .empty-icon { font-size: 3rem; }
+  .cart-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .cart-item-emoji { font-size: 2rem; width: 48px; text-align: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: .88rem; font-weight: 600; }
+  .cart-item-price { font-size: .8rem; color: var(--green); font-weight: 600; }
+  .cart-item-controls { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 26px; height: 26px; border-radius: 6px;
+    border: 1.5px solid var(--border); background: #fff; cursor: pointer;
+    font-size: .85rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .qty-btn:hover { background: var(--green-pale); }
+  .qty-val { font-size: .85rem; font-weight: 600; min-width: 20px; text-align: center; }
+  .cart-footer { padding: 16px 24px; border-top: 1px solid var(--border); }
+  .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  .cart-total span { font-size: 1rem; color: var(--gray); }
+  .cart-total strong { font-size: 1.1rem; color: var(--dark); }
+  .whatsapp-btn {
+    width: 100%; padding: 15px;
+    background: var(--whatsapp); color: #fff;
+    border: none; border-radius: 14px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background .2s, transform .15s;
+  }
+  .whatsapp-btn:hover { background: #1db954; transform: translateY(-1px); }
+  .whatsapp-btn svg { width: 22px; height: 22px; fill: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: #9ca3af;
+    padding: 56px 5% 28px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand .logo { color: #fff; display: inline-block; margin-bottom: 14px; font-size: 1.4rem; }
+  .footer-brand p { font-size: .88rem; line-height: 1.7; }
+  .footer-col h4 { color: #fff; font-size: .9rem; font-weight: 600; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: #9ca3af; text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid #374151; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .footer-bottom p { font-size: .8rem; }
+
+  /* ── FLOATING WA BUTTON ── */
+  .float-wa {
+    position: fixed; bottom: 28px; right: 28px; z-index: 150;
+    background: var(--whatsapp); color: #fff;
+    border: none; cursor: pointer;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,.4);
+    transition: transform .2s, box-shadow .2s;
+    animation: pulse 2.5s infinite;
+  }
+  .float-wa:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,.55); animation: none; }
+  .float-wa svg { width: 30px; height: 30px; fill: #fff; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: #fff;
+    padding: 10px 20px; border-radius: 24px;
+    font-size: .88rem; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+    white-space: nowrap; z-index: 300;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ── UPI PAY BUTTON ── */
+  .upi-pay-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #6B3FA0, #9333ea);
+    color: #fff; border: none; cursor: pointer;
+    padding: 13px 20px; border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: opacity .2s, transform .15s;
+    box-shadow: 0 4px 16px rgba(107,63,160,.35);
+    letter-spacing: .3px;
+  }
+  .upi-pay-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+  /* ── UPI MODAL ── */
+  #upiOverlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+    z-index: 9999; align-items: center; justify-content: center; padding: 16px;
+  }
+  #upiOverlay.open { display: flex; }
+  .upi-modal {
+    background: #fff; border-radius: 22px;
+    width: 100%; max-width: 400px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.2);
+    overflow: hidden;
+    animation: upiSlide .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes upiSlide {
+    from { opacity:0; transform:translateY(36px) scale(.96); }
+    to   { opacity:1; transform:translateY(0)    scale(1); }
+  }
+  .upi-head {
+    background: linear-gradient(135deg, #14532d, #16a34a);
+    padding: 20px 22px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .upi-head h3 { font-family:'Playfair Display',serif; color:#fff; font-size:1.15rem; margin:0; }
+  .upi-head p  { color:rgba(255,255,255,.75); font-size:.8rem; margin:2px 0 0; }
+  .upi-x {
+    background:rgba(255,255,255,.2); border:none; color:#fff;
+    width:30px; height:30px; border-radius:50%; font-size:16px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; transition:background .2s;
+  }
+  .upi-x:hover { background:rgba(255,255,255,.35); }
+  .upi-amt {
+    background:#dcfce7; padding:12px 22px;
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1px solid #bbf7d0;
+  }
+  .upi-amt span { font-size:.82rem; color:#14532d; font-weight:500; }
+  .upi-amt strong { font-size:1.4rem; font-weight:800; color:#14532d; font-family:'Playfair Display',serif; }
+  .upi-body { padding:20px 22px; }
+  .upi-lbl {
+    font-size:.72rem; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; color:#6b7280; margin:0 0 8px;
+  }
+  .upi-qr-wrap {
+    background:#f9fafb; border:2px dashed #bbf7d0;
+    border-radius:14px; padding:16px; text-align:center; margin-bottom:16px;
+  }
+  .upi-qr-wrap img { width:160px; height:160px; border-radius:10px; margin:0 auto 8px; display:block; }
+  .upi-qr-wrap small { font-size:.75rem; color:#9ca3af; }
+  .upi-id-row {
+    display:flex; align-items:center; gap:10px;
+    background:#ede9fe; border:1.5px solid #c4b5fd;
+    border-radius:12px; padding:10px 14px; margin-bottom:16px; cursor:pointer;
+    transition:box-shadow .2s;
+  }
+  .upi-id-row:hover { box-shadow:0 0 0 3px #c4b5fd55; }
+  .upi-id-row .uid { flex:1; }
+  .upi-id-row .uid small { font-size:.7rem; color:#6B3FA0; font-weight:700; text-transform:uppercase; letter-spacing:.5px; display:block; }
+  .upi-id-row .uid span { font-size:.9rem; font-weight:800; color:#4c1d95; }
+  .upi-copy {
+    background:#6B3FA0; color:#fff; border:none;
+    padding:6px 12px; border-radius:8px;
+    font-size:.78rem; font-weight:700; cursor:pointer;
+    transition:opacity .2s; flex-shrink:0;
+  }
+  .upi-copy:hover { opacity:.85; }
+  .upi-copy.done { background:#16a34a; }
+  .upi-apps { display:flex; gap:8px; margin-bottom:16px; }
+  .upi-app {
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
+    padding:10px 6px; border:1.5px solid #e5e7eb; border-radius:12px;
+    background:#fff; cursor:pointer; text-decoration:none;
+    font-size:.72rem; color:#374151; font-weight:600;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .upi-app:hover { border-color:#16a34a; box-shadow:0 3px 10px rgba(22,163,74,.15); }
+  .upi-app .ai { font-size:1.5rem; }
+  .upi-divider { display:flex; align-items:center; gap:8px; margin:4px 0 14px; }
+  .upi-divider hr { flex:1; border:none; border-top:1px solid #e5e7eb; }
+  .upi-divider span { font-size:.75rem; color:#9ca3af; white-space:nowrap; }
+  .upi-confirm {
+    width:100%; background:linear-gradient(135deg,#14532d,#16a34a);
+    color:#fff; border:none; padding:13px;
+    border-radius:12px; font-family:'DM Sans',sans-serif;
+    font-size:.95rem; font-weight:700; cursor:pointer;
+    transition:transform .2s, box-shadow .2s; margin-bottom:8px;
+  }
+  .upi-confirm:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(22,163,74,.35); }
+  .upi-success-screen {
+    display:none; flex-direction:column; align-items:center;
+    padding:36px 22px 28px; text-align:center;
+    animation:upiSlide .35s ease;
+  }
+  .upi-success-screen.open { display:flex; }
+  .upi-success-screen .ring {
+    width:74px; height:74px; border-radius:50%;
+    background:#dcfce7; font-size:36px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+    animation:pop .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop { from{transform:scale(0)} to{transform:scale(1)} }
+  .upi-success-screen h3 { font-family:'Playfair Display',serif; color:#14532d; font-size:1.3rem; margin:0 0 6px; }
+  .upi-success-screen p  { color:#6b7280; font-size:.88rem; margin:0 0 18px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.4); }
+    50% { box-shadow: 0 6px 32px rgba(37,211,102,.65); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .prod-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero-floats { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--green); padding: 20px; gap: 16px; }
+    .hamburger { display: flex; }
+    #home { min-height: auto; padding: 50px 4%; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .feature-item { border: none; padding: 16px 20px; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .prod-grid { grid-template-columns: repeat(2, 1fr); }
+    .promo-banner { flex-direction: column; text-align: center; padding: 36px 28px; margin: 0 4% 50px; }
+    .cart-sidebar { width: 100%; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    section { padding: 50px 4%; }
+  }
+
+  @media (max-width: 480px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .prod-grid { grid-template-columns: 1fr 1fr; }
+    .hero-btns { flex-direction: column; }
+    .prod-img { height: 130px; font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Fresh<span>Mart</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="nav-cart" onclick="toggleCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Fresh · Local · Affordable</div>
+    <h1 class="hero-title">Your Daily<br><em>Grocery</em><br>Delivered Fresh</h1>
+    <p class="hero-sub">Order farm-fresh vegetables, fruits, dairy & more. Fast delivery right to your doorstep across Karnataka.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🛍️ Shop Now</a>
+      <a href="#categories" class="btn-outline">Browse Categories</a>
+    </div>
+  </div>
+  <div class="hero-floats">
+    <div class="float-card"><div class="emoji">🥦</div><strong>Vegetables</strong><p>100+ items</p></div>
+    <div class="float-card"><div class="emoji">🍎</div><strong>Fruits</strong><p>50+ items</p></div>
+    <div class="float-card"><div class="emoji">🥛</div><strong>Dairy</strong><p>Fresh daily</p></div>
+    <div class="float-card"><div class="emoji">🌾</div><strong>Grains</strong><p>Organic</p></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feature-item"><div class="feature-icon">🚚</div><div class="feature-text"><strong>Free Delivery</strong><span>On orders above ₹299</span></div></div>
+  <div class="feature-item"><div class="feature-icon">🌿</div><div class="feature-text"><strong>100% Fresh</strong><span>Farm to table daily</span></div></div>
+  <div class="feature-item"><div class="feature-icon">🔒</div><div class="feature-text"><strong>Secure Payment</strong><span>UPI & Cash on delivery</span></div></div>
+  <div class="feature-item"><div class="feature-icon">🕐</div><div class="feature-text"><strong>Same Day</strong><span>Order before 12 PM</span></div></div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="cat-header">
+    <div>
+      <div class="section-label">Browse</div>
+      <h2 class="section-title">Shop by Category</h2>
+    </div>
+    <a href="#products" style="color:var(--green-light);font-weight:600;font-size:.9rem;text-decoration:none">View All →</a>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="prod-header">
+    <div>
+      <div class="section-label">Our Selection</div>
+      <h2 class="section-title">Fresh Products</h2>
+    </div>
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search products…" oninput="filterProducts()">
+    </div>
+  </div>
+  <div class="filter-tabs" id="filterTabs"></div>
+  <div class="prod-grid" id="prodGrid"></div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <div class="promo-text">
+    <h2>First Order? Get 10% Off!</h2>
+    <p>Use code below at checkout. Valid on all orders above ₹199. Order via WhatsApp today!</p>
+  </div>
+  <div class="promo-code">
+    <span>Use code</span>
+    <strong>FRESH10</strong>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Fresh<span style="color:#ffd166">Mart</span></div>
+      <p>Your trusted neighbourhood grocery store. Delivering farm-fresh produce and daily essentials across Konnur and nearby areas in Karnataka.</p>
+      <p style="margin-top:12px">📞 +91 86603 20157<br>📍 Konnur, Belagavi Dist., Karnataka</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Vegetables</a></li>
+        <li><a href="#">Fruits</a></li>
+        <li><a href="#">Dairy & Eggs</a></li>
+        <li><a href="#">Grains & Pulses</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">WhatsApp Order</a></li>
+        <li><a href="#">Delivery Info</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FreshMart. All rights reserved.</p>
+    <p>Made with 💚 in Karnataka</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<button class="float-wa" onclick="whatsappOrder()" title="Order on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <small style="color:#9ca3af">Add some fresh products!</small>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="upi-pay-btn" onclick="openUPIModal()">
+      💳 Pay via UPI
+    </button>
+    <button class="whatsapp-btn" onclick="whatsappOrder()" style="margin-top:8px;">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Cash on Delivery (WhatsApp)
+    </button>
+  </div>
+</div>
+
+<!-- UPI PAYMENT MODAL -->
+<div id="upiOverlay" onclick="closeUPIOnBg(event)">
+  <div class="upi-modal" id="upiModal">
+    <!-- Header -->
+    <div class="upi-head">
+      <div>
+        <h3>🌿 FreshMart Pay</h3>
+        <p>Secure UPI Payment</p>
+      </div>
+      <button class="upi-x" onclick="closeUPI()">✕</button>
+    </div>
+    <!-- Main screen -->
+    <div id="upiMain">
+      <div class="upi-amt">
+        <span>Order Total</span>
+        <strong id="upiAmtDisplay">₹0</strong>
+      </div>
+      <div class="upi-body">
+        <p class="upi-lbl">Step 1 — Scan QR Code</p>
+        <div class="upi-qr-wrap">
+          <img id="upiQR" src="" alt="UPI QR"/>
+          <small>Scan with GPay · PhonePe · Paytm · Any UPI app</small>
+        </div>
+        <p class="upi-lbl">Step 2 — Or copy UPI ID</p>
+        <div class="upi-id-row" onclick="copyUID()">
+          <div class="uid">
+            <small>FreshMart UPI ID</small>
+            <span>xpulselover200-2@okhdfcbank</span>
+          </div>
+          <button class="upi-copy" id="copyBtn">Copy</button>
+        </div>
+        <p class="upi-lbl">Step 3 — Open your app directly</p>
+        <div class="upi-apps">
+          <a class="upi-app" id="gpayLink" href="#" target="_blank"><span class="ai">🟢</span>GPay</a>
+          <a class="upi-app" id="phonepeLink" href="#" target="_blank"><span class="ai">🟣</span>PhonePe</a>
+          <a class="upi-app" id="paytmLink" href="#" target="_blank"><span class="ai">🔵</span>Paytm</a>
+          <a class="upi-app" id="bhimLink" href="#" target="_blank"><span class="ai">🇮🇳</span>BHIM</a>
+        </div>
+        <div class="upi-divider"><hr/><span>After paying, tap below</span><hr/></div>
+        <button class="upi-confirm" onclick="upiConfirm()">✅ I've Completed the Payment</button>
+        <button class="whatsapp-btn" onclick="whatsappOrder();closeUPI();" style="margin-top:0">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Trouble? Use Cash on Delivery
+        </button>
+      </div>
+    </div>
+    <!-- Success screen -->
+    <div class="upi-success-screen" id="upiSuccess">
+      <div class="ring">✅</div>
+      <h3>Order Confirmed!</h3>
+      <p>Payment received. We'll deliver<br/>fresh to your door! 🚚</p>
+      <button class="upi-confirm" onclick="closeUPI()" style="max-width:200px">🛍️ Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const WHATSAPP_NUMBER = '918660320157'; // ← Change to your number
+
+const categories = [
+  { id: 'all', name: 'All', emoji: '🛒', count: '50+' },
+  { id: 'veggies', name: 'Vegetables', emoji: '🥦', count: '20 items' },
+  { id: 'fruits', name: 'Fruits', emoji: '🍎', count: '15 items' },
+  { id: 'dairy', name: 'Dairy & Eggs', emoji: '🥛', count: '10 items' },
+  { id: 'grains', name: 'Grains', emoji: '🌾', count: '8 items' },
+  { id: 'spices', name: 'Spices', emoji: '🌶️', count: '12 items' },
+];
+
+const products = [
+  { id:1, name:'Fresh Tomatoes', cat:'veggies', emoji:'🍅', price:40, mrp:55, weight:'500g', badge:'Sale' },
+  { id:2, name:'Baby Spinach', cat:'veggies', emoji:'🥬', price:25, mrp:null, weight:'250g', badge:'New' },
+  { id:3, name:'Carrot (Organic)', cat:'veggies', emoji:'🥕', price:35, mrp:45, weight:'500g', badge:'Sale' },
+  { id:4, name:'Onions', cat:'veggies', emoji:'🧅', price:30, mrp:null, weight:'1kg', badge:null },
+  { id:5, name:'Potatoes', cat:'veggies', emoji:'🥔', price:28, mrp:null, weight:'1kg', badge:null },
+  { id:6, name:'Green Chilli', cat:'veggies', emoji:'🫑', price:18, mrp:null, weight:'100g', badge:null },
+  { id:7, name:'Red Apple', cat:'fruits', emoji:'🍎', price:120, mrp:150, weight:'500g', badge:'Sale' },
+  { id:8, name:'Banana', cat:'fruits', emoji:'🍌', price:45, mrp:null, weight:'1 dozen', badge:null },
+  { id:9, name:'Mango Alphonso', cat:'fruits', emoji:'🥭', price:200, mrp:240, weight:'500g', badge:'Sale' },
+  { id:10, name:'Watermelon', cat:'fruits', emoji:'🍉', price:60, mrp:null, weight:'1 kg', badge:'New' },
+  { id:11, name:'Fresh Milk', cat:'dairy', emoji:'🥛', price:55, mrp:null, weight:'500ml', badge:'Daily' },
+  { id:12, name:'Farm Eggs', cat:'dairy', emoji:'🥚', price:90, mrp:null, weight:'12 pcs', badge:'Fresh' },
+  { id:13, name:'Paneer', cat:'dairy', emoji:'🧀', price:80, mrp:95, weight:'200g', badge:'Sale' },
+  { id:14, name:'Desi Ghee', cat:'dairy', emoji:'🫙', price:280, mrp:320, weight:'250g', badge:'Sale' },
+  { id:15, name:'Basmati Rice', cat:'grains', emoji:'🍚', price:180, mrp:null, weight:'1kg', badge:null },
+  { id:16, name:'Toor Dal', cat:'grains', emoji:'🫘', price:140, mrp:160, weight:'500g', badge:'Sale' },
+  { id:17, name:'Wheat Flour (Atta)', cat:'grains', emoji:'🌾', price:65, mrp:null, weight:'1kg', badge:null },
+  { id:18, name:'Red Chilli Powder', cat:'spices', emoji:'🌶️', price:60, mrp:75, weight:'100g', badge:'Sale' },
+  { id:19, name:'Turmeric Powder', cat:'spices', emoji:'🟡', price:45, mrp:null, weight:'100g', badge:null },
+  { id:20, name:'Coriander Powder', cat:'spices', emoji:'🌿', price:38, mrp:null, weight:'100g', badge:null },
+];
+
+let cart = {};
+let activeFilter = 'all';
+
+// Build category grid
+const catGrid = document.getElementById('catGrid');
+categories.forEach(cat => {
+  const div = document.createElement('div');
+  div.className = 'cat-card' + (cat.id === 'all' ? ' active' : '');
+  div.innerHTML = `<div class="cat-emoji">${cat.emoji}</div><div class="cat-name">${cat.name}</div><div class="cat-count">${cat.count}</div>`;
+  div.onclick = () => {
+    document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+    div.classList.add('active');
+    setFilter(cat.id);
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  };
+  catGrid.appendChild(div);
+});
+
+// Build filter tabs
+const filterTabs = document.getElementById('filterTabs');
+categories.forEach(cat => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-tab' + (cat.id === 'all' ? ' active' : '');
+  btn.textContent = cat.emoji + ' ' + cat.name;
+  btn.dataset.id = cat.id;
+  btn.onclick = () => setFilter(cat.id);
+  filterTabs.appendChild(btn);
+});
+
+function setFilter(id) {
+  activeFilter = id;
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.id === id);
+  });
+  filterProducts();
+}
+
+function filterProducts() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const list = products.filter(p =>
+    (activeFilter === 'all' || p.cat === activeFilter) &&
+    (p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+  );
+  renderProducts(list);
+}
+
+function renderProducts(list) {
+  const grid = document.getElementById('prodGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--gray)">😕 No products found.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const qty = cart[p.id]?.qty || 0;
+    return `
+    <div class="prod-card" id="card-${p.id}">
+      <div class="prod-img">
+        ${p.badge ? `<div class="prod-badge ${p.badge==='New'?'new':''}">${p.badge}</div>` : ''}
+        ${p.emoji}
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">${categories.find(c=>c.id===p.cat)?.name || p.cat}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-weight">${p.weight}</div>
+        <div class="prod-footer">
+          <div class="prod-price">₹${p.price} ${p.mrp ? `<small>₹${p.mrp}</small>` : ''}</div>
+          <button class="add-btn ${qty > 0 ? 'added' : ''}" id="btn-${p.id}" onclick="addToCart(${p.id})" title="Add to cart">
+            ${qty > 0 ? qty : '+'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!cart[id]) cart[id] = { ...p, qty: 0 };
+  cart[id].qty++;
+  updateCartUI();
+  showToast(`✅ ${p.name} added to cart`);
+  // Update button
+  const btn = document.getElementById('btn-' + id);
+  if (btn) { btn.textContent = cart[id].qty; btn.classList.add('added'); }
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateCartUI();
+  filterProducts();
+}
+
+function updateCartUI() {
+  const items = Object.values(cart);
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = items.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const footer = document.getElementById('cartFooter');
+  const container = document.getElementById('cartItems');
+  if (!items.length) {
+    container.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty</p><small style="color:#9ca3af">Add some fresh products!</small></div>`;
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  document.getElementById('cartTotal').textContent = '₹' + total;
+  container.innerHTML = items.map(i => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">₹${i.price} × ${i.qty} = ₹${i.price * i.qty}</div>
+      </div>
+      <div class="cart-item-controls">
+        <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+        <span class="qty-val">${i.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+      </div>
+    </div>`).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+function whatsappOrder() {
+  const items = Object.values(cart);
+  if (!items.length) {
+    showToast('🛒 Your cart is empty!');
+    return;
+  }
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  let msg = '🛒 *FreshMart Order*\n\n';
+  items.forEach(i => { msg += `• ${i.emoji} ${i.name} (${i.weight}) × ${i.qty} = ₹${i.price * i.qty}\n`; });
+  msg += `\n💰 *Total: ₹${total}*\n\nPlease confirm my order. Thank you! 🙏`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+
+// ── UPI PAYMENT ──
+const UPI_ID = 'xpulselover200-2@okhdfcbank';
+const MERCHANT = 'FreshMart';
+
+function openUPIModal() {
+  const items = Object.values(cart);
+  if (!items.length) { showToast('🛒 Your cart is empty!'); return; }
+  const total = items.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('upiAmtDisplay').textContent = '₹' + total;
+  const upiStr = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT)}&am=${total}&cu=INR&tn=${encodeURIComponent('FreshMart Order')}`;
+  document.getElementById('upiQR').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiStr)}&bgcolor=f9fafb&color=14532d&margin=8`;
+  document.getElementById('gpayLink').href    = `tez://upi/pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT)}&am=${total}&cu=INR`;
+  document.getElementById('phonepeLink').href = `phonepe://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT)}&am=${total}&cu=INR`;
+  document.getElementById('paytmLink').href   = `paytmmp://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT)}&am=${total}&cu=INR`;
+  document.getElementById('bhimLink').href    = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT)}&am=${total}&cu=INR`;
+  document.getElementById('upiMain').style.display = 'block';
+  document.getElementById('upiSuccess').classList.remove('open');
+  document.getElementById('upiOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeUPI() {
+  document.getElementById('upiOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeUPIOnBg(e) {
+  if (e.target === document.getElementById('upiOverlay')) closeUPI();
+}
+
+function copyUID() {
+  navigator.clipboard.writeText(UPI_ID).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2000);
+  });
+}
+
+function upiConfirm() {
+  const items = Object.values(cart);
+  const total = items.reduce((s,i) => s + i.price * i.qty, 0);
+  const list  = items.map(i => `• ${i.emoji} ${i.name} × ${i.qty} = ₹${i.price*i.qty}`).join('\n');
+  const msg   = `🌿 *FreshMart Order — UPI Payment*\n\n${list}\n\n💰 *Total Paid: ₹${total}*\n💳 UPI: ${UPI_ID}\n\nPlease confirm my order. Thank you! 🙏`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  document.getElementById('upiMain').style.display = 'none';
+  document.getElementById('upiSuccess').classList.add('open');
+  cart = {}; updateCartUI();
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeUPI(); });
+
+</script>
+</body>
+</html>
